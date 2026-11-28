@@ -6,5 +6,6 @@ out vec4 FragColor;
 uniform sampler2D texture_buffer;
 
 void main() {
-	FragColor = texture(texture_buffer, TexCoords);
+	float ao = texture(texture_buffer, TexCoords).r;
+	FragColor = vec4(vec3(ao),1.0);
 }
